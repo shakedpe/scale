@@ -8,7 +8,7 @@ HF_SPLIT="scienceqa"
 EXP_NAME="sft_8gpu"
 
 accelerate launch --config_file accelerate_configs/deepspeed_zero2.yaml \
-    examples/sft_qwen_format.py \
+    examples/sft_vlm.py \
     --dataset_name $DATASET_NAME \
     --hf_split $HF_SPLIT \
     --model_name $MODEL_NAME \
