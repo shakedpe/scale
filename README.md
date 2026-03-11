@@ -107,7 +107,35 @@ Training data should be a JSON file with the following structure:
 | Qwen2.5-VL-3B-Instruct | Yes | Yes |
 | LLaVA-v1.6-Mistral-7B | Yes | Yes |
 | Gemma-3-4B-it | Yes | Yes |
-| SmolVLM2-2.2B-Instruct | — | Yes |
+
+
+## Evaluation
+
+We use [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) for evaluation.
+The `lmms_eval_configs/` folder contains our custom task YAML files and model Python files. Copy them into your `lmms-eval` installation before running:
+
+```bash
+# Task configs
+cp lmms_eval_configs/tasks/*.yaml <path_to_lmms_eval>/lmms_eval/tasks/
+
+# Model files (also register any new models in lmms_eval/models/__init__.py)
+cp lmms_eval_configs/models/*.py <path_to_lmms_eval>/lmms_eval/models/
+```
+
+Then run evaluation with:
+
+```bash
+# Qwen2.5-VL
+accelerate launch --num_processes=<num_gpus> --main_process_port <port> -m lmms_eval \
+  --model <model> \
+  --model_args pretrained=<path_to_model> \
+  --tasks scienceqa,iconqa \
+  --batch_size 1 \
+  --output_path <output_path> \
+  --log_samples
+```
+model can be: [gemma3, qwen2_5_vl, llava_hf]
+tasks options: [scienceqa_img, iconqa]
 
 ## Results
 
