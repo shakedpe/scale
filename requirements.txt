@@ -1,0 +1,30 @@
+# Core training stack
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+transformers==4.56.1
+accelerate==1.10.1
+deepspeed==0.17.5
+peft==0.17.1
+trl==0.18.1
+
+
+# VLM / multimodal
+qwen-vl-utils==0.0.14
+Pillow==11.3.0
+
+# Inference
+vllm==0.10.2
+
+# Math reward
+math-verify==0.8.0
+latex2sympy2_extended==1.10.2
+
+# Experiment tracking
+clearml==2.0.2
+
+# Flash Attention (optional, build from source)
+# pip install flash-attn==2.8.2 --no-build-isolation
+
+# Datasets
+datasets==4.0.0
