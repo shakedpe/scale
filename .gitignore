@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+outputs/
+checkpoints/
+runs/
+logs/
+wandb/
+
+# Model weights and large files
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+
+# Data
+*.parquet
+*.arrow
+data/
+
+# HuggingFace cache
+.cache/
+
+# ClearML
+clearml.conf
+
+# Environment variables
+.env
+.env.*
