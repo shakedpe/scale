@@ -1,0 +1,57 @@
+dataset_path: lmms-lab/ICON-QA
+dataset_kwargs:
+  token: True
+output_type: generate_until
+doc_to_visual: !function utils.doc_to_visual
+doc_to_text: !function utils.doc_to_text
+doc_to_target: "answers"
+process_results: !function utils.test_process_results
+generation_kwargs:
+  max_new_tokens: 1024
+  temperature: 0
+  do_sample: False
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    statement: "Given a set of images and a question, please provide the answer to the question.\n"
+    options_statement: "Question: {question}.\nOptions:\n{options}\nPlease answer with the option letter from the given choices directly."
+    freeform_statement: "Question: {question}.\nPlease answer the question using a single word or phrase."
+    post_prompt: "\nFirst thinks about the reasoning process then provide the user with the answer. The reasoning process and answer are enclosed within <think> </think> and <answer> </answer> tags"
+    # post_prompt: ""
+metric_list:
+  # - metric: anls
+  #   aggregation: mean
+  #   higher_is_better: true
+  # - metric: anls
+  #   aggregation: !function utils.iconqa_filter_result_mean
+  #   higher_is_better: true
+  - metric: relaxed_valid
+    aggregation: !function utils.nanmean
+    higher_is_better: true
+  - metric: relaxed_fill_in_blank
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_choose_txt
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_valid_grade1
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_valid_kindergarten
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_overall
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_choose_img
+    aggregation: mean
+    higher_is_better: true
+filter_list:
+  - name: "answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "(?is)(?:<think>.*?</think>\\s*)?<answer>\\s*(?:final\\s*answer\\s*[:\\-]?\\s*)?(.*?)\\s*</answer>"
+        # regex_pattern: "(?s)<think>.*?</think>\\s*<answer>\\s*(.*?)\\s*</answer>"        
+        group_select: 0
+      - function: "majority_vote"
+      - function: "take_first"
