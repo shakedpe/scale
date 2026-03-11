@@ -153,9 +153,9 @@ Exact match accuracy on ScienceQA and IconQA:
 ## Citation
 
 ```bibtex
-@article{scale2025,
-  title   = {SCALe: Scheduled Cross-entropy Annealing Loss for Vision-Language Model Reasoning},
-  year    = {2025},
+@article{scale2026,
+  title   = {Balanced Thinking: Improving Chain of Thought Training in Vision Language Models},
+  year    = {2026},
 }
 ```
 
